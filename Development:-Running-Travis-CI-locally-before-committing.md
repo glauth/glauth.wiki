@@ -85,9 +85,25 @@ docker commit glauth-travis-work glauth-travis
 
 ## Using our work image
 
-TODO when I am done testing headless I need to update below:
+```
+BUILDID="build-$RANDOM"
+docker run --rm --name $BUILDID -v "$(pwd)":/home/travis/builds/glauth/ glauth-travis su - travis -c "cd ~/builds/glauth;bash ~/ci.sh
+```
+
+## Dirty speed-up
+
+Note that, if you wish to bypass the whole container setup phase to run CI multiple times during a work session, you can run it interactively and abuse it until you are satisfied:
 
 ```
 BUILDID="build-$RANDOM"
-docker run --name $BUILDID -v "$(pwd)":/home/travis/builds/glauth/ -dit glauth-travis /sbin/init
+docker run --name $BUILDID -v "$(pwd)":/home/travis/builds/glauth/ -dit $INSTANCE /sbin/init
+docker exec -it $BUILDID bash -l
+su - travis
+bash ~/ci.sh
+# ...
+bash ~/ci.sh
+# etc.
+exit
+exit
+docker stop $BUILDID && docker rm $BUILDID
 ```
