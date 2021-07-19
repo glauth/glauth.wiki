@@ -8,4 +8,8 @@ I am listing these limitations here because I have been finding an increasing nu
 - limited root DSS information (WIP)
 - missing schema (WIP)
 
+# Not supported/Not being considered
+
+- "who am I" support
+
 
