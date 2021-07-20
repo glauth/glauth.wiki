@@ -34,4 +34,4 @@ Test query:
 ldapsearch -H ldap://localhost -bdc=glauth,dc=com -D cn=admin,dc=glauth,dc=com -w password "(objectclass=*)"
 ```
 
-To add users, groups, and other objects visit https://localhost
+To add users, groups, and other objects visit `https://<your host>`
