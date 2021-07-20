@@ -90,7 +90,15 @@ If you inspect the John Doe user again, you will find that it now has a "memberO
 Test our configuration:
 
 ```
-ldapsearch -LLL -H ldap://localhost:389 -D cn=admin,dc=glauth,dc=com -w password -x -bdc=glauth,dc=com  "(objectclass=posixgroup)"
-ldapsearch -LLL -H ldap://localhost:389 -D cn=admin,dc=glauth,dc=com -w password -x -bdc=glauth,dc=com  "(cn=johndoe)"
-ldapsearch -LLL -H ldap://localhost:389 -D cn=admin,dc=glauth,dc=com -w password -x -bdc=glauth,dc=com  "(memberOf=cn=superheros,ou=groups,dc=glauth,dc=com)"
+ldapsearch -LLL -H ldap://localhost:389 \
+    -D cn=admin,dc=glauth,dc=com -w password -x -bdc=glauth,dc=com \
+    "(objectclass=posixgroup)"
+
+ldapsearch -LLL -H ldap://localhost:389 \
+    -D cn=admin,dc=glauth,dc=com -w password -x -bdc=glauth,dc=com \
+    "(cn=johndoe)"
+
+ldapsearch -LLL -H ldap://localhost:389 \
+    -D cn=admin,dc=glauth,dc=com -w password -x -bdc=glauth,dc=com \
+    "(memberOf=cn=superheros,ou=groups,dc=glauth,dc=com)"
 ```
