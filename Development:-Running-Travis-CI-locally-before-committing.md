@@ -97,7 +97,7 @@ Note that, if you wish to bypass the whole container setup phase to run CI multi
 
 ```
 BUILDID="build-$RANDOM"
-docker run --name $BUILDID -v "$(pwd)":/home/travis/builds/glauth/ -dit $INSTANCE /sbin/init
+docker run --rm --name $BUILDID -v "$(pwd)":/home/travis/builds/glauth/ -dit glauth-travis /sbin/init
 docker exec -it $BUILDID bash -l
 su - travis
 bash ~/ci.sh
@@ -106,5 +106,5 @@ bash ~/ci.sh
 # etc.
 exit
 exit
-docker stop $BUILDID && docker rm $BUILDID
+docker stop $BUILDID
 ```
