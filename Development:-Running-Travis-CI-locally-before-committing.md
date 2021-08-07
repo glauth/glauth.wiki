@@ -29,30 +29,31 @@ In the container:
 
 ```
 su - travis                                                                                                             
-rvm autolibs enable
-rvm install 2.3.0
-rvm use 2.3.0 --default
-cd $HOME/builds
-git clone https://github.com/travis-ci/travis-build.git
-cd travis-build/
-mkdir -p /home/travis/.travis
-ln -s `pwd` ~/.travis/travis-build
-gem update --system
-gem install bundler
-bundle update --bundler
-bundle install
-bundler binstubs travis
-cd $HOME/builds/glauth
-~/.travis/travis-build/bin/travis compile | \
-    awk '!/^travis_cmd travis_wait_for_network/' | \
-    awk '/^travis_fold start docker_mtu_and_registry_mirrors/,/travis_time_start/ {next} 1' | \
-    awk '{sub(/^travis_run_checkout/, "travis_run_local_clone"); print}' > ~/ci.sh
+rvm autolibs enable \
+&& rvm install 2.3.0 \
+&& rvm use 2.3.0 --default \
+&& cd $HOME/builds \
+&& git clone https://github.com/travis-ci/travis-build.git \
+&& cd travis-build/ \
+&& mkdir -p /home/travis/.travis \
+&& ln -s `pwd` ~/.travis/travis-build \
+&& gem update --system \
+&& gem install bundler \
+&& bundle update --bundler \
+&& bundle install \
+&& bundler binstubs travis \
+&& cd $HOME/builds/glauth \
+&& ~/.travis/travis-build/bin/travis compile \
+|   awk '!/^travis_cmd travis_wait_for_network/' \
+|   awk '/^travis_fold start docker_mtu_and_registry_mirrors/,/travis_time_start/ {next} 1' \
+|   awk '{sub(/^travis_run_checkout/, "travis_run_local_clone"); print}' > ~/ci.sh
 ```
 
 The last command spit out Travis' execution script with some unwanted stuff removed.
  We are now going to modify it to fit our purpose by adding:
 
 ```
+export TRAVIS_HOME=$HOME
 cat <<'EOFUNC_LOCAL_CLONE' >>${TRAVIS_HOME}/.travis/job_stages
 function travis_run_local_clone() {
 travis_time_start
