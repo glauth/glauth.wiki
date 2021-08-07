@@ -88,7 +88,7 @@ docker commit glauth-travis-work glauth-travis
 
 ```
 BUILDID="build-$RANDOM"
-docker run --rm --name $BUILDID -v "$(pwd)":/home/travis/builds/glauth/ glauth-travis su - travis -c "cd ~/builds/glauth;bash ~/ci.sh
+docker run --rm --name $BUILDID -v "$(pwd)":/home/travis/builds/glauth/ glauth-travis su - travis -c "cd ~/builds/glauth;bash ~/ci.sh"
 ```
 
 ## Dirty speed-up
