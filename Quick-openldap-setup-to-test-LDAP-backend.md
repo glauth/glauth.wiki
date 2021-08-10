@@ -11,6 +11,7 @@ docker run \
     --env LDAP_ORGANISATION="GLauth" \
     --env LDAP_DOMAIN="glauth.com" \
     --env LDAP_ADMIN_PASSWORD="password" \
+    --env LDAP_CONFIG_PASSWORD="password" \
     --env LDAP_BASE_DN="dc=glauth,dc=com" \
     -v $PWD/data/config:/etc/ldap/slapd.d \
     -v $PWD/data/db:/var/lib/ldap \
@@ -102,3 +103,31 @@ ldapsearch -LLL -H ldap://localhost:389 \
     -D cn=admin,dc=glauth,dc=com -w password -x -bdc=glauth,dc=com \
     "(memberOf=cn=superheros,ou=groups,dc=glauth,dc=com)"
 ```
+
+# Allowing an account to perform searches
+
+First, list your configuration databases:
+
+```
+docker exec openldap-service slapcat -b cn=config | grep '^dn: olcDatabase'
+```
+
+So, let's say that you found that your work database is `dn: olcDatabase={1}mdb,cn=config` you then create a file called e.g. `grantserviceuser.ldif` with these instructions:
+
+```
+dn: olcDatabase={1}mdb,cn=config
+changetype: modify
+delete: olcAccess
+-
+add: olcAccess
+olcAccess: to attrs=userPassword,shadowLastChange by self write by dn="cn=serviceuser,cn=svcaccts,ou=users,dc=glauth,dc=com" write by anonymous auth by * none
+olcAccess: to * by self write by dn="cn=serviceuser,cn=svcaccts,ou=users,dc=glauth,dc=com" write by users read by * none
+```
+
+and use it (as your config admin user):
+
+```
+ldapmodify -H ldap://localhost:389  -D cn=admin,cn=config -w password -x -f grantserviceuser.ldif
+```
+
+You should now be able to use the `serviceuser` account to query the database.
