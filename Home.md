@@ -11,3 +11,4 @@ Welcome to the glauth wiki!
 
 [Development: Running Travis CI locally before committing](https://github.com/glauth/glauth/wiki/Development:-Running-Travis-CI-locally-before-committing)
 
+[Shipping a Docker image using Podman](https://github.com/glauth/glauth/wiki/Shipping-a-Docker-image-using-Podman)
