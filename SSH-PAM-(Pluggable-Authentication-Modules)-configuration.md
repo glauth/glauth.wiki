@@ -123,7 +123,7 @@ ldap_search_base = dc=glauth,dc=com
 ldap_default_bind_dn = cn=serviceuser,ou=service,dc=glauth,dc=com
 ldap_default_authtok_type = password
 ldap_default_authtok = {your root user password}
-ldap_use_tokengroups = False
+
 ldap_tls_cacert = /etc/ssl/certs/auth-yourcert.crt
 sudo_provider = none
 ldap_group_member = member
