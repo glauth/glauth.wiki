@@ -1,3 +1,8 @@
+🟧 - Travis support was retired
+
+🟧 - See https://glauth.github.io/docs/running-travis-ci-locally.html
+
+
 The following steps can be followed to run Travis CI on your development machine, as long as you have Docker installed.
 
 This is obviously not an "officially supported" flow, but it works.
