@@ -26,7 +26,7 @@ Here are some answers to the prompts you will see during the setup process:
 |LDAP version|3|
 |Make local root database admin|Yes|
 |Does the LDAP db require login?|No|
-|LDAP account for root|cn=serviceuser,ou=service,dc=glauth,dc=com|
+|LDAP account for root|cn=serviceuser,ou=svcaccts,dc=glauth,dc=com|
 |LDAP root password|{your root user password}|
 |Encryption|crypt|
 
@@ -120,7 +120,7 @@ auth_provider = ldap
 access_provider = ldap
 ldap_uri = {auth_uri}
 ldap_search_base = dc=glauth,dc=com
-ldap_default_bind_dn = cn=serviceuser,ou=service,dc=glauth,dc=com
+ldap_default_bind_dn = cn=serviceuser,ou=svcaccts,dc=glauth,dc=com
 ldap_default_authtok_type = password
 ldap_default_authtok = {your root user password}
 
@@ -129,7 +129,7 @@ sudo_provider = none
 ldap_group_member = member
 ldap_schema = rfc2307bis
 ldap_access_order = filter
-ldap_access_filter = (memberOf=ou=service,dc=glauth,dc=com)
+ldap_access_filter = (memberOf=ou=svcaccts,dc=glauth,dc=com)
 ```
 
 In `/etc/ldap/ldap.conf`, remove this line:
